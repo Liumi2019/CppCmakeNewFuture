@@ -4,5 +4,13 @@
 #pragma once
 
 #include <iostream>
+#include <future>
+#include <chrono>
 
-// TODO: 在此处引用程序需要的其他标头。
+#include "lambda.h"
+
+using namespace std;
+
+// 创建一个 Funture 对象管理结果
+future<int> createLambdaFuture();
+

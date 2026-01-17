@@ -11,8 +11,25 @@ endif()
 
 project ("CppCmakeNewFuture")
 
+# 添加源文件
+file(GLOB_RECURSE
+    SRC_FILES
+    CONFIGURE_DEPENDS
+    "${PROJECT_SOURCE_DIR}/CppFunction/*.cpp"
+)
+
 # 将源代码添加到此项目的可执行文件。
-add_executable (CppCmakeNewFuture "CppCmakeNewFuture.cpp" "CppCmakeNewFuture.h")
+add_executable (CppCmakeNewFuture 
+    CppCmakeNewFuture.cpp
+    ${SRC_FILES}
+)
+
+# 推荐使用 target_include_directories（控制传播范围）
+target_include_directories(CppCmakeNewFuture
+ PRIVATE
+    ${PROJECT_SOURCE_DIR}
+    ${PROJECT_SOURCE_DIR}/CppFunction
+)
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET CppCmakeNewFuture PROPERTY CXX_STANDARD 20)
